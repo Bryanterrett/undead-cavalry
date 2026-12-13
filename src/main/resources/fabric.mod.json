@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "undead-cavalry",
+	"version": "${version}",
+	"name": "Undead Cavalry",
+	"description": "Skeleton horse traps unleash six mounted skeletons led by the Undead King.",
+	"license": "CC0-1.0",
+	"icon": "assets/undead-cavalry/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.cd.undeadcavalry.UndeadCavalry"
+		],
+		"client": [
+			"com.cd.undeadcavalry.client.UndeadCavalryClient"
+		]
+	},
+	"mixins": [
+		"undead-cavalry.mixins.json",
+		{
+			"config": "undead-cavalry.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

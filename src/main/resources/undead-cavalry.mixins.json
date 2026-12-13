@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "com.cd.undeadcavalry.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AbstractSkeletonMixin",
+		"SkeletonTrapGoalMixin",
+		"SmithingTrimRecipeMixin",
+		"CommanderLootMixin",
+		"CommanderProtectionMixin",
+		"SkeletonHorseDismountMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

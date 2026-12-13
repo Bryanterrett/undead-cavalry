@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_trim",
+  "template": "undead-cavalry:radiance_smithing_template",
+  "base": "#minecraft:trimmable_armor",
+  "addition": [
+    "minecraft:glowstone_dust",
+    "minecraft:redstone"
+  ],
+  "pattern": "undead-cavalry:radiance"
+}

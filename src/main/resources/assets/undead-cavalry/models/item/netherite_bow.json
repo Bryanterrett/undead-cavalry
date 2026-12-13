@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "undead-cavalry:item/netherite_bow"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "undead-cavalry:commanders_crown"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "undead-cavalry:commanders_crown"
+      }
+    ]
+  }
+}
