@@ -6,7 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -19,7 +19,7 @@ public class RadianceClientTest implements FabricClientGameTest {
 			var server = world.getServer();
 			server.runCommand("gamemode creative @a");
 			server.runCommand("tp @a 0.5 150 0.5 0 9");
-			world.getClientLevel().waitForChunksDownload();
+			world.getConnection().waitForChunksDownload();
 			server.runCommand("fill -6 149 -5 6 156 8 minecraft:stone hollow");
 			server.runCommand("tp @a 0.5 150 0.5 0 9");
 			server.runOnServer(mc -> {
@@ -27,7 +27,7 @@ public class RadianceClientTest implements FabricClientGameTest {
 				var pattern = level.registryAccess().getOrThrow(ResourceKey.create(Registries.TRIM_PATTERN, Radiance.PATTERN));
 				int x = -1;
 				for (var dust : new net.minecraft.world.item.Item[]{Items.GLOWSTONE_DUST, Items.REDSTONE}) {
-					var stand = EntityType.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
+					var stand = EntityTypes.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
 					stand.snapTo(0.5 + x * 0.75, 150, 4, 180, 0);
 					var armor = new net.minecraft.world.item.Item[]{Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS};
 					var slots = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -48,7 +48,7 @@ public class RadianceClientTest implements FabricClientGameTest {
 			server.runCommand("kill @e[type=minecraft:armor_stand]");
 			server.runOnServer(mc -> {
 				var level = mc.overworld();
-				var dummy = EntityType.SKELETON.create(level, EntitySpawnReason.COMMAND);
+				var dummy = EntityTypes.SKELETON.create(level, EntitySpawnReason.COMMAND);
 				Commander.equip(dummy);
 				var freshCrown = dummy.getItemBySlot(EquipmentSlot.HEAD).copy();
 				freshCrown.remove(DataComponents.ENCHANTMENTS); // Keep clear visual of texture without glint washout
@@ -63,7 +63,7 @@ public class RadianceClientTest implements FabricClientGameTest {
 				double[] xs = {-0.7, 0.5, 1.7};
 				float[] yaws = {180f, 165f, 195f};
 				for (int i = 0; i < helmets.length; i++) {
-					var stand = EntityType.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
+					var stand = EntityTypes.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
 					stand.snapTo(xs[i], 150, 3.0, yaws[i], 0);
 					stand.setItemSlot(EquipmentSlot.HEAD, helmets[i]);
 					level.addFreshEntity(stand);

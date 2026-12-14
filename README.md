@@ -1,12 +1,12 @@
 # Undead Cavalry
 
-A Minecraft **26.1 (Fabric)** mod that overhauls skeleton horse traps into a full cavalry boss encounter led by the **Undead King**.
+A Minecraft **26.4 (Fabric)** mod that overhauls skeleton horse traps into a full cavalry boss encounter led by the **Undead King** *(see branch `main` / release `v1.0.0` for Minecraft 26.1)*.
 
 ## Download & Install
 
-1. Install **Fabric Loader 0.20.1+** for **Minecraft 26.1** (requires **Java 25**).
-2. Download **Fabric API `0.145.1+26.1`** (or newer for 26.1) and place it in your `mods` folder.
-3. Download **`undead-cavalry-1.0.0.jar`** from the [Releases](../../releases/latest) page and place it in your `mods` folder (install on both the server and all clients).
+1. Install **Fabric Loader 0.20.1+** for **Minecraft 26.4** (requires **Java 25**).
+2. Download **Fabric API `0.169.4+26.4`** (or newer for 26.4) and place it in your `mods` folder.
+3. Download **`undead-cavalry-1.0.0+mc26.4.jar`** from the [Releases](../../releases/latest) page and place it in your `mods` folder (install on both the server and all clients).
 
 ## Encounter & Mechanics
 

@@ -3,13 +3,14 @@ package com.cd.undeadcavalry;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.equine.SkeletonHorse;
 import net.minecraft.world.entity.animal.equine.SkeletonTrapGoal;
 
@@ -21,7 +22,7 @@ public class UndeadCavalry implements ModInitializer {
 		RadianceLight.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) ->
 			dispatcher.register(Commands.literal("undeadcavalry")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("spawn").executes(context -> spawn(context.getSource())))));
 	}
 
@@ -32,7 +33,7 @@ public class UndeadCavalry implements ModInitializer {
 			return 0;
 		}
 
-		SkeletonHorse horse = EntityType.SKELETON_HORSE.create(level, EntitySpawnReason.EVENT);
+		SkeletonHorse horse = EntityTypes.SKELETON_HORSE.create(level, EntitySpawnReason.EVENT);
 		if (horse == null) {
 			source.sendFailure(Component.literal("Could not create the trap horse."));
 			return 0;

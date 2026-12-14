@@ -22,7 +22,7 @@ abstract class EquipmentLayerRendererMixin {
 	@ModifyVariable(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;"
 			+ "Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;"
 			+ "Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;"
-			+ "Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
+			+ "Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I",
 			argsOnly = true, ordinal = 0, require = 1, allow = 1,
 			at = @At("HEAD"))
 	private ResourceKey<EquipmentAsset> undeadCavalry$crownAsset(ResourceKey<EquipmentAsset> asset,
@@ -34,13 +34,13 @@ abstract class EquipmentLayerRendererMixin {
 		return asset;
 	}
 
-	// Only the trim submission follows armorTrimsSheet. Keep the base, dye and foil lighting untouched.
+	// Only the trim submission follows RenderTypes.armorTrim. Keep the base, dye and foil lighting untouched.
 	@ModifyVariable(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;"
 			+ "Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;"
 			+ "Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;"
-			+ "Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
+			+ "Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I",
 			argsOnly = true, ordinal = 0, require = 1, allow = 1,
-			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Sheets;armorTrimsSheet(Z)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorTrim(Lnet/minecraft/resources/Identifier;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
 	private int undeadCavalry$trimLight(int light, EquipmentClientInfo.LayerType layer, ResourceKey<EquipmentAsset> asset,
 			Model<?> model, Object state, ItemStack stack) {
 		ArmorTrim trim = stack.get(DataComponents.TRIM);

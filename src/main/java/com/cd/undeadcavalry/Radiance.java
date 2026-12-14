@@ -14,14 +14,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SmithingTemplateItem;
-import net.minecraft.world.item.equipment.trim.MaterialAssetGroup;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.equipment.trim.TrimMaterials;
 
 public final class Radiance {
 	public static final Identifier PATTERN = Identifier.fromNamespaceAndPath("undead-cavalry", "radiance");
-	// Inline material keeps glowstone local to Radiance. The suffix identifies the gold Radiance sprites.
+	// Inline material keeps glowstone local to Radiance using the gold trim palette.
 	public static final Holder<TrimMaterial> GLOWSTONE = Holder.direct(new TrimMaterial(
-			MaterialAssetGroup.create("gold"),
+			TrimMaterials.Palette.GOLD.id(),
 			Component.translatable("trim_material.undead-cavalry.glowstone").withStyle(ChatFormatting.YELLOW)));
 	private static final ResourceKey<Item> KEY = ResourceKey.create(Registries.ITEM,
 			Identifier.fromNamespaceAndPath("undead-cavalry", "radiance_smithing_template"));

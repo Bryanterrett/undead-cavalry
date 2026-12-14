@@ -17,10 +17,11 @@ import net.minecraft.world.item.crafting.SmithingTrimRecipe;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.equine.SkeletonHorse;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import net.minecraft.world.phys.Vec3;
 
 public class CavalryTest {
@@ -28,7 +29,7 @@ public class CavalryTest {
 	public void radianceLightsNearbyBlocks(GameTestHelper helper) {
 		var level = helper.getLevel();
 		var pattern = level.registryAccess().getOrThrow(ResourceKey.create(Registries.TRIM_PATTERN, Radiance.PATTERN));
-		var stand = EntityType.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
+		var stand = EntityTypes.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
 		stand.snapTo(helper.absoluteVec(new Vec3(2.5, 1, 2.5)));
 		stand.setNoGravity(true);
 		var chest = SmithingTrimRecipe.applyTrim(new ItemStack(Items.IRON_CHESTPLATE), new ItemStack(Items.REDSTONE), pattern);
@@ -72,7 +73,8 @@ public class CavalryTest {
 				input = ItemStack.CODEC.parse(ops, encoded).getOrThrow();
 				var trim = input.get(DataComponents.TRIM);
 				helper.assertTrue(trim != null && Radiance.PATTERN.equals(trim.pattern().value().assetId())
-						&& trim.material().value().assets().base().suffix().equals(material == Items.REDSTONE ? "redstone" : "gold"),
+						&& trim.material().value().paletteId().equals(
+								material == Items.REDSTONE ? TrimMaterials.Palette.REDSTONE.id() : TrimMaterials.Palette.GOLD.id()),
 						"Wrong trim after save/load");
 				var check = input.copy();
 				check.remove(DataComponents.TRIM);
@@ -92,7 +94,7 @@ public class CavalryTest {
 				.withPosition(helper.absoluteVec(new Vec3(2.5, 1, 2.5)));
 		server.getCommands().performPrefixedCommand(source, "undeadcavalry spawn");
 
-		var riders = helper.findEntities(EntityType.SKELETON, 2, 1, 2, 5);
+		var riders = helper.findEntities(EntityTypes.SKELETON, 2, 1, 2, 5);
 		helper.assertTrue(riders.size() == 6, "Expected six riders, got " + riders.size());
 		for (var rider : riders) {
 			helper.assertTrue(rider.getVehicle() instanceof SkeletonHorse horse && !horse.isTrap(),
@@ -128,7 +130,7 @@ public class CavalryTest {
 
 		// Undead King must be immune while any escort skeleton is alive (Creaking-style protection)
 		var player = helper.makeMockPlayer(GameType.SURVIVAL);
-		king.invulnerableTime = 0;
+		king.setInvulnerableTime(0);
 		helper.assertTrue(CavalryEncounter.isProtected(king), "Expected king to be protected while escorts live");
 		boolean damagedWhileProtected = king.hurtServer(level, level.damageSources().playerAttack(player), 1000);
 		helper.assertTrue(!damagedWhileProtected && king.isAlive() && king.getHealth() == 40,
@@ -137,30 +139,30 @@ public class CavalryTest {
 		// Kill 4 of 5 escorts: king must still be immune
 		for (int i = 0; i < 4; i++) {
 			var e = escorts.get(i);
-			e.invulnerableTime = 0;
+			e.setInvulnerableTime(0);
 			e.hurtServer(level, level.damageSources().playerAttack(player), 1000);
 			helper.assertTrue(!e.isAlive(), "Escort should die");
 		}
 		helper.assertTrue(CavalryEncounter.isProtected(king), "Expected king to stay protected while last escort lives");
-		king.invulnerableTime = 0;
+		king.setInvulnerableTime(0);
 		helper.assertTrue(!king.hurtServer(level, level.damageSources().playerAttack(player), 1000) && king.isAlive(),
 				"Undead King should still be immune with one escort remaining");
 
 		// Kill the final escort: king becomes vulnerable and can now be killed
 		var lastEscort = escorts.get(4);
-		lastEscort.invulnerableTime = 0;
+		lastEscort.setInvulnerableTime(0);
 		lastEscort.hurtServer(level, level.damageSources().playerAttack(player), 1000);
 		helper.assertTrue(!lastEscort.isAlive(), "Final escort should die");
 		helper.assertTrue(!CavalryEncounter.isProtected(king), "Expected king to become vulnerable after all escorts die");
 
-		king.invulnerableTime = 0;
+		king.setInvulnerableTime(0);
 		king.hurtServer(level, level.damageSources().playerAttack(player), 1000);
 		helper.assertTrue(!king.isAlive(), "Undead King should die once all escorts are defeated");
-		var drops = helper.findEntities(EntityType.ITEM, 2, 1, 2, 5);
+		var drops = helper.findEntities(EntityTypes.ITEM, 2, 1, 2, 5);
 		helper.assertTrue(drops.stream().anyMatch(drop -> drop.getItem().is(Radiance.TEMPLATE)), "Missing template");
 		helper.assertTrue(drops.stream().anyMatch(drop -> drop.getItem().is(Items.BOW)
 				&& drop.getItem().getHoverName().getString().equals("Netherite Bow")), "Missing bow");
-		helper.assertTrue(helper.findEntities(EntityType.ITEM, 2, 1, 2, 5).stream()
+		helper.assertTrue(helper.findEntities(EntityTypes.ITEM, 2, 1, 2, 5).stream()
 				.anyMatch(drop -> drop.getItem().is(Items.GOLDEN_HELMET)), "Missing helmet drop");
 		helper.succeed();
 	}
